@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Professional Report Request",
+  "type": "object",
+  "required": ["topic", "goal", "audience", "output_type", "depth"],
+  "properties": {
+    "topic": {"type": "string"},
+    "goal": {"type": "string"},
+    "audience": {"type": "string"},
+    "output_type": {
+      "type": "string",
+      "enum": [
+        "research_compare",
+        "technical_blueprint",
+        "project_proposal",
+        "executive_summary",
+        "sop_runbook",
+        "knowledge_guide",
+        "risk_security_governance",
+        "implementation_plan",
+        "hybrid"
+      ]
+    },
+    "depth": {
+      "type": "string",
+      "enum": ["brief", "standard", "enterprise", "production_ready"]
+    },
+    "language": {"type": "string", "default": "Thai with accurate technical English"},
+    "constraints": {"type": "array", "items": {"type": "string"}},
+    "source_material": {"type": "string"},
+    "must_include": {"type": "array", "items": {"type": "string"}},
+    "out_of_scope": {"type": "array", "items": {"type": "string"}}
+  }
+}
